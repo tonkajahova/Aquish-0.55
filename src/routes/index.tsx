@@ -563,8 +563,7 @@ export function QuickView({
   const { content } = useSiteContent();
   const salePct = getProductSale(content, product.id);
   const displayPrice = salePct > 0 ? discountedPrice(product.price, salePct) : product.price;
-  // Required fields complete → reveal the looping "+" completion indicator.
-  const complete = Boolean(product.sku) && Boolean(displayPrice) && !soldOut;
+
 
   const requireAuth = () => {
     if (user) return true;
@@ -796,13 +795,6 @@ export function QuickView({
             >
               {soldOut ? (
                 <span className="text-[14.4px]" style={{ letterSpacing: "0.2em", fontWeight: 900 }}>NOTIFY ME WHEN BACK</span>
-              ) : complete ? (
-                <span
-                  className="aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
-                  style={{ width: 43.2, height: 43.2 }}
-                >
-                  <span style={{ fontSize: 28.8, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
-                </span>
               ) : (
                 <span style={{ fontSize: 28.8, fontWeight: 700, display: "inline-flex", width: 28.8, height: 28.8, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
               )}
@@ -1195,15 +1187,15 @@ function ProgressiveBag({
         </div>
       )}
 
-      {/* Confirm "+" with static ring when ready */}
+      {/* Confirm "+" — illuminated ring only once size/colour/style are chosen. */}
       {stage === "ready" && !info && !adding && (
         <button
           onClick={onConfirm}
           aria-label="Add to bag"
-          className="aquish-link w-12 h-12 flex items-center justify-center rounded-full border border-black"
-          style={{ background: "transparent", cursor: "pointer", lineHeight: 1 }}
+          className="aquish-link aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
+          style={{ width: 43.2, height: 43.2, background: "transparent", cursor: "pointer", lineHeight: 1 }}
         >
-          <span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
+          <span style={{ fontSize: 28.8, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
         </button>
       )}
 
