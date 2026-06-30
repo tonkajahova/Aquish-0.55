@@ -449,7 +449,7 @@ function ProductCard({
       </div>
       <div className="flex flex-col items-center gap-[2px] pt-[6px] pb-2 px-2">
         <div className="tracking-widest aquish-sku">{product.sku}</div>
-        <div className="tracking-widest">{currency.format(product.price)}</div>
+        
         {soldOut && <div className="tracking-widest opacity-70">SOLD OUT</div>}
       </div>
     </button>
@@ -563,6 +563,8 @@ export function QuickView({
   const { content } = useSiteContent();
   const salePct = getProductSale(content, product.id);
   const displayPrice = salePct > 0 ? discountedPrice(product.price, salePct) : product.price;
+  // Required fields complete → reveal the looping "+" completion indicator.
+  const complete = Boolean(product.sku) && Boolean(displayPrice) && !soldOut;
 
   const requireAuth = () => {
     if (user) return true;
@@ -753,8 +755,8 @@ export function QuickView({
               onClick={() => setActiveIdx(i)}
               aria-label={img.name ? `${img.name} ${i + 1}` : `IMAGE ${i + 1}`}
               style={{
-                width: 6,
-                height: 6,
+                width: 8,
+                height: 8,
                 borderRadius: "50%",
                 border: "none",
                 padding: 0,
@@ -768,16 +770,19 @@ export function QuickView({
 
       {/* SKU / PRICE / progressive bag selector */}
       <div className="pb-4 px-6">
-        <div className="flex flex-col items-center gap-4 text-[15.6px] tracking-[0.25em] font-bold">
-          <div>{product.sku}</div>
+        <div
+          className="flex flex-col items-center gap-4 text-[12px]"
+          style={{ letterSpacing: "0.2em", fontWeight: 840 }}
+        >
+          <div className="text-[12px]">{product.sku}</div>
           {salePct > 0 ? (
-            <div className="flex items-center gap-2 font-bold">
+            <div className="flex items-center gap-2 text-[12px]">
               <span className="opacity-50 line-through">{currency.format(product.price)}</span>
               <span>{currency.format(displayPrice)}</span>
-              <span className="text-[10px] font-bold" style={{ background: "#000", color: "#fff", padding: "2px 6px" }}>-{salePct}%</span>
+              <span className="text-[10px]" style={{ background: "#000", color: "#fff", padding: "2px 6px" }}>-{salePct}%</span>
             </div>
           ) : (
-            <div className="font-bold">{currency.format(product.price)}</div>
+            <div className="text-[12px]">{currency.format(product.price)}</div>
           )}
           {!bagOverlay ? (
             <button
@@ -790,7 +795,14 @@ export function QuickView({
               style={{ background: "transparent", border: "none", padding: 0, lineHeight: 1, cursor: "pointer" }}
             >
               {soldOut ? (
-                <span className="text-[15.6px] tracking-[0.25em] font-bold">NOTIFY ME WHEN BACK</span>
+                <span className="text-[12px]" style={{ letterSpacing: "0.2em", fontWeight: 840 }}>NOTIFY ME WHEN BACK</span>
+              ) : complete ? (
+                <span
+                  className="aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
+                  style={{ width: 48, height: 48 }}
+                >
+                  <span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
+                </span>
               ) : (
                 <span style={{ fontSize: 32, fontWeight: 700, display: "inline-flex", width: 32, height: 32, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
               )}
@@ -1034,7 +1046,7 @@ function ProgressiveBag({
     if (styles.length > 0) {
       return styles.map((s, i) => ({
         key: s.id,
-        label: String(i + 1).padStart(2, "0"),
+        label: String(i + 1),
         colors: s.colors ?? [],
       }));
     }
@@ -1057,7 +1069,7 @@ function ProgressiveBag({
   const headerLabel = stage === "size" ? "SIZE"
     : stage === "style" ? "STYLE"
     : stage === "colour" ? "COLOUR"
-    : "ADD TO BAG";
+    : "ADD";
 
   const goBack = () => {
     if (stage === "ready") { setColorId(""); return; }
@@ -1191,7 +1203,7 @@ function ProgressiveBag({
           className="aquish-link w-12 h-12 flex items-center justify-center rounded-full border border-black"
           style={{ background: "transparent", cursor: "pointer", lineHeight: 1 }}
         >
-          <span style={{ fontSize: 32, fontWeight: 700 }}>+</span>
+          <span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
         </button>
       )}
 
