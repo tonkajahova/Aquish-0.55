@@ -795,13 +795,6 @@ export function QuickView({
             >
               {soldOut ? (
                 <span className="text-[14.4px]" style={{ letterSpacing: "0.2em", fontWeight: 900 }}>NOTIFY ME WHEN BACK</span>
-              ) : complete ? (
-                <span
-                  className="aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
-                  style={{ width: 43.2, height: 43.2 }}
-                >
-                  <span style={{ fontSize: 28.8, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
-                </span>
               ) : (
                 <span style={{ fontSize: 28.8, fontWeight: 700, display: "inline-flex", width: 28.8, height: 28.8, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
               )}
