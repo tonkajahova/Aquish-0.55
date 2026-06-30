@@ -1095,7 +1095,7 @@ function ProgressiveBag({
         >
           ?
         </button>
-        <div className="text-[14.4px] tracking-[0.25em] font-bold">{headerLabel}</div>
+        <div className="text-[14.4px] font-bold">{headerLabel}</div>
         <button
           onClick={goBack}
           aria-label="Close"
@@ -1110,7 +1110,7 @@ function ProgressiveBag({
       {info ? (
         <button
           onClick={() => setInfo(false)}
-          className="flex flex-col items-center gap-1 text-[14.4px] tracking-[0.25em] font-bold max-w-[320px] aquish-fade-in"
+          className="flex flex-col items-center gap-1 text-[14.4px] font-bold max-w-[320px] aquish-fade-in"
           style={{ background: "transparent", border: "none", cursor: "pointer" }}
         >
           {descLines.length === 0 ? (
