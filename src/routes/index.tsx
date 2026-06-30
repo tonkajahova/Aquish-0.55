@@ -754,8 +754,8 @@ export function QuickView({
               onClick={() => setActiveIdx(i)}
               aria-label={img.name ? `${img.name} ${i + 1}` : `IMAGE ${i + 1}`}
               style={{
-                width: 8,
-                height: 8,
+                width: 6,
+                height: 6,
                 borderRadius: "50%",
                 border: "none",
                 padding: 0,
