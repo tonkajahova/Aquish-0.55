@@ -1084,7 +1084,7 @@ function ProgressiveBag({
   const moreStyles = groups.length > scrollIdx + visibleStyles;
 
   return (
-    <div className="flex flex-col items-center gap-3 text-[14.4px] tracking-[0.25em] font-bold aquish-fade-in">
+    <div className="flex flex-col items-center gap-3 text-[14.4px] font-bold aquish-fade-in">
       {/* Header row: info toggle | label | close */}
       <div className="flex items-center justify-center gap-16 w-full max-w-[280px] relative">
         <button
