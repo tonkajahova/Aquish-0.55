@@ -1125,7 +1125,7 @@ function ProgressiveBag({
             <button
               key={s}
               onClick={() => setSize(s)}
-              className="text-[14.4px] tracking-[0.25em] font-bold"
+              className="text-[14.4px] font-bold"
               style={{ background: "transparent", border: "none", padding: "4px 0", opacity: size === s ? 1 : 0.85, cursor: "pointer" }}
             >
               {s}
@@ -1141,8 +1141,8 @@ function ProgressiveBag({
               <button
                 key={g.key}
                 onClick={() => setStyleIdx(realIdx)}
-                className="text-[14.4px] tracking-[0.25em] tabular-nums font-bold"
-                style={{ background: "transparent", border: "none", padding: "4px 0", opacity: active ? 1 : 0.35, cursor: "pointer" }}
+                className={`text-[14.4px] tabular-nums font-bold aquish-style-btn ${active ? "active" : ""}`}
+                style={{ background: "transparent", border: "none", padding: "4px 0", cursor: "pointer" }}
               >
                 {g.label}
               </button>
