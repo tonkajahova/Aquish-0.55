@@ -1092,22 +1092,22 @@ function ProgressiveBag({
   const moreStyles = groups.length > scrollIdx + visibleStyles;
 
   return (
-    <div className="flex flex-col items-center gap-3 text-[15.6px] tracking-[0.25em] font-bold aquish-fade-in">
+    <div className="flex flex-col items-center gap-3 text-[14.4px] tracking-[0.25em] font-bold aquish-fade-in">
       {/* Header row: info toggle | label | close */}
       <div className="flex items-center justify-center gap-16 w-full max-w-[280px] relative">
         <button
           onClick={() => setInfo((v) => !v)}
           aria-label="Information"
-          className="aquish-link text-[15.6px] font-bold"
+          className="aquish-link text-[14.4px] font-bold"
           style={{ background: "transparent", border: "none", cursor: "pointer" }}
         >
           ?
         </button>
-        <div className="text-[15.6px] tracking-[0.25em] font-bold">{headerLabel}</div>
+        <div className="text-[14.4px] tracking-[0.25em] font-bold">{headerLabel}</div>
         <button
           onClick={goBack}
           aria-label="Close"
-          className="aquish-link text-[15.6px] font-bold"
+          className="aquish-link text-[14.4px] font-bold"
           style={{ background: "transparent", border: "none", cursor: "pointer" }}
         >
           ×
@@ -1118,7 +1118,7 @@ function ProgressiveBag({
       {info ? (
         <button
           onClick={() => setInfo(false)}
-          className="flex flex-col items-center gap-1 text-[15.6px] tracking-[0.25em] font-bold max-w-[320px] aquish-fade-in"
+          className="flex flex-col items-center gap-1 text-[14.4px] tracking-[0.25em] font-bold max-w-[320px] aquish-fade-in"
           style={{ background: "transparent", border: "none", cursor: "pointer" }}
         >
           {descLines.length === 0 ? (
@@ -1133,7 +1133,7 @@ function ProgressiveBag({
             <button
               key={s}
               onClick={() => setSize(s)}
-              className="text-[15.6px] tracking-[0.25em] font-bold"
+              className="text-[14.4px] tracking-[0.25em] font-bold"
               style={{ background: "transparent", border: "none", padding: "4px 0", opacity: size === s ? 1 : 0.85, cursor: "pointer" }}
             >
               {s}
@@ -1149,7 +1149,7 @@ function ProgressiveBag({
               <button
                 key={g.key}
                 onClick={() => setStyleIdx(realIdx)}
-                className="text-[15.6px] tracking-[0.25em] tabular-nums font-bold"
+                className="text-[14.4px] tracking-[0.25em] tabular-nums font-bold"
                 style={{ background: "transparent", border: "none", padding: "4px 0", opacity: active ? 1 : 0.35, cursor: "pointer" }}
               >
                 {g.label}
@@ -1161,7 +1161,7 @@ function ProgressiveBag({
               onClick={() => setScrollIdx((i) => i + 1)}
               aria-label="More styles"
               className="aquish-link font-bold"
-              style={{ background: "transparent", border: "none", cursor: "pointer", fontSize: 15.6, opacity: 0.6 }}
+              style={{ background: "transparent", border: "none", cursor: "pointer", fontSize: 14.4, opacity: 0.6 }}
             >
               ›
             </button>
@@ -1209,7 +1209,7 @@ function ProgressiveBag({
 
       {/* Adding indicator */}
       {adding && (
-        <div className="text-[15.6px] tracking-[0.25em] font-bold">
+        <div className="text-[14.4px] tracking-[0.25em] font-bold">
           <AddingDots />
         </div>
       )}
