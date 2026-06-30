@@ -771,18 +771,18 @@ export function QuickView({
       {/* SKU / PRICE / progressive bag selector */}
       <div className="pb-4 px-6">
         <div
-          className="flex flex-col items-center gap-4 text-[12px]"
-          style={{ letterSpacing: "0.2em", fontWeight: 840 }}
+          className="flex flex-col items-center gap-4 text-[14.4px]"
+          style={{ letterSpacing: "0.2em", fontWeight: 900 }}
         >
-          <div className="text-[12px]">{product.sku}</div>
+          <div className="text-[14.4px]">{product.sku}</div>
           {salePct > 0 ? (
-            <div className="flex items-center gap-2 text-[12px]">
+            <div className="flex items-center gap-2 text-[14.4px]">
               <span className="opacity-50 line-through">{currency.format(product.price)}</span>
               <span>{currency.format(displayPrice)}</span>
-              <span className="text-[10px]" style={{ background: "#000", color: "#fff", padding: "2px 6px" }}>-{salePct}%</span>
+              <span className="text-[12px]" style={{ background: "#000", color: "#fff", padding: "2px 6px" }}>-{salePct}%</span>
             </div>
           ) : (
-            <div className="text-[12px]">{currency.format(product.price)}</div>
+            <div className="text-[14.4px]">{currency.format(product.price)}</div>
           )}
           {!bagOverlay ? (
             <button
@@ -795,16 +795,16 @@ export function QuickView({
               style={{ background: "transparent", border: "none", padding: 0, lineHeight: 1, cursor: "pointer" }}
             >
               {soldOut ? (
-                <span className="text-[12px]" style={{ letterSpacing: "0.2em", fontWeight: 840 }}>NOTIFY ME WHEN BACK</span>
+                <span className="text-[14.4px]" style={{ letterSpacing: "0.2em", fontWeight: 900 }}>NOTIFY ME WHEN BACK</span>
               ) : complete ? (
                 <span
                   className="aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
-                  style={{ width: 48, height: 48 }}
+                  style={{ width: 43.2, height: 43.2 }}
                 >
-                  <span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
+                  <span style={{ fontSize: 28.8, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
                 </span>
               ) : (
-                <span style={{ fontSize: 32, fontWeight: 700, display: "inline-flex", width: 32, height: 32, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
+                <span style={{ fontSize: 28.8, fontWeight: 700, display: "inline-flex", width: 28.8, height: 28.8, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
               )}
             </button>
           ) : (
