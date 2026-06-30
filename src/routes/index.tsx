@@ -1201,7 +1201,7 @@ function ProgressiveBag({
 
       {/* Adding indicator */}
       {adding && (
-        <div className="text-[14.4px] tracking-[0.25em] font-bold">
+        <div className="text-[14.4px] font-bold">
           <AddingDots />
         </div>
       )}
