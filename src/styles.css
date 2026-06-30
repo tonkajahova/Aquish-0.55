@@ -217,6 +217,18 @@
 .aquish-size-btn {
   transition: background-color 200ms ease, color 200ms ease;
 }
+
+.aquish-style-btn {
+  opacity: 0.35;
+  transition: opacity 200ms ease;
+}
+.aquish-style-btn:hover {
+  opacity: 0.85;
+}
+.aquish-style-btn.active {
+  opacity: 1;
+}
+
 .aquish-btn-primary {
   transition: opacity 200ms ease;
 }

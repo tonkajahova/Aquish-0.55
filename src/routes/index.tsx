@@ -796,7 +796,7 @@ export function QuickView({
               {soldOut ? (
                 <span className="text-[14.4px]" style={{ letterSpacing: "0.2em", fontWeight: 900 }}>NOTIFY ME WHEN BACK</span>
               ) : (
-                <span style={{ fontSize: 28.8, fontWeight: 700, display: "inline-flex", width: 28.8, height: 28.8, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
+                <span style={{ fontSize: 26, fontWeight: 600, display: "inline-flex", width: 26, height: 26, alignItems: "center", justifyContent: "center", lineHeight: 1 }}>+</span>
               )}
             </button>
           ) : (
