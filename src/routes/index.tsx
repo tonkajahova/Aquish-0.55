@@ -563,8 +563,7 @@ export function QuickView({
   const { content } = useSiteContent();
   const salePct = getProductSale(content, product.id);
   const displayPrice = salePct > 0 ? discountedPrice(product.price, salePct) : product.price;
-  // Required fields complete → reveal the looping "+" completion indicator.
-  const complete = Boolean(product.sku) && Boolean(displayPrice) && !soldOut;
+
 
   const requireAuth = () => {
     if (user) return true;
