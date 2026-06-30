@@ -283,14 +283,14 @@
 .aquish-heat { animation: aquish-heat 1.8s ease-in-out infinite; }
 
 /* Card info text — SKU sizing and weight */
-.aquish-card .tracking-widest { font-size: 15.6px; }
-.aquish-card .aquish-sku { font-weight: 500; transform: translateY(-86.4%); text-shadow: none; }
+.aquish-card .tracking-widest { font-size: 18.72px; }
+.aquish-card .aquish-sku { font-weight: 600; transform: translateY(-86.4%); text-shadow: none; }
 
 /* Mobile polish: tighter gutters, comfortable tap targets, controlled text */
 @media (max-width: 640px) {
   .aquish-mobile-gutter { padding-left: 16px; padding-right: 16px; }
-  .aquish-card .tracking-widest { font-size: 15.44px; }
-  .aquish-card .aquish-sku { font-weight: 600; transform: translateY(-40%); }
+  .aquish-card .tracking-widest { font-size: 18.528px; }
+  .aquish-card .aquish-sku { font-weight: 700; transform: translateY(-40%); }
   button, a { -webkit-tap-highlight-color: transparent; }
   input, select, textarea { font-size: 16px; }
   .aquish-input { padding: 12px 14px; }
