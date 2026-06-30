@@ -1187,15 +1187,15 @@ function ProgressiveBag({
         </div>
       )}
 
-      {/* Confirm "+" with static ring when ready */}
+      {/* Confirm "+" — illuminated ring only once size/colour/style are chosen. */}
       {stage === "ready" && !info && !adding && (
         <button
           onClick={onConfirm}
           aria-label="Add to bag"
-          className="aquish-link w-12 h-12 flex items-center justify-center rounded-full border border-black"
-          style={{ background: "transparent", cursor: "pointer", lineHeight: 1 }}
+          className="aquish-link aquish-plus-loop inline-flex items-center justify-center rounded-full border border-black"
+          style={{ width: 43.2, height: 43.2, background: "transparent", cursor: "pointer", lineHeight: 1 }}
         >
-          <span style={{ fontSize: 32, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
+          <span style={{ fontSize: 28.8, fontWeight: 700, lineHeight: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>+</span>
         </button>
       )}
 
